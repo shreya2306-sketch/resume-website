@@ -1,0 +1,279 @@
+/* ==========================================================
+   Shreya Dixit: resume website
+   Colours are inspired by the Art Deco buildings of Mumbai.
+   ========================================================== */
+
+/* Colour palette, saved once and reused everywhere */
+:root {
+  --green: #0e4b43;
+  --mint: #dcece1;
+  --yellow: #ffd166;
+  --coral: #ff8a73;
+  --ink: #17302c;
+  --white: #ffffff;
+}
+
+/* ---------- 1. ELEMENT SELECTORS: style every tag of a type ---------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* stops the sticky nav covering headings */
+}
+
+body {
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--white);
+}
+
+h1, h2, h3 {
+  font-family: "Josefin Sans", "Trebuchet MS", sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--green);
+}
+
+h2 { font-size: 40px; }
+h3 { font-size: 23px; }
+
+a:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+
+section {
+  display: grid;
+  grid-template-columns: 260px 1fr; /* heading left, content right */
+  gap: 40px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 88px 32px 0;
+}
+
+main { padding-bottom: 96px; }
+
+/* ---------- 2. ID SELECTORS: style one unique part of the page ---------- */
+
+#navbar {
+  position: sticky; /* stays at the top while scrolling */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background-color: var(--yellow);
+}
+
+#navbar ul { list-style: none; }
+
+#navbar li {
+  display: inline-block; /* list items sit side by side */
+  margin-left: 28px;
+}
+
+#navbar a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+#navbar li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+#top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  padding: 72px 40px;
+  background-color: var(--green);
+}
+
+#top h1 {
+  font-size: 84px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--white);
+}
+
+#top p {
+  margin: 24px 0 32px;
+  font-size: 20px;
+  color: var(--mint);
+}
+
+#contact {
+  padding: 64px 32px;
+  text-align: center;
+  background-color: var(--mint);
+}
+
+#contact h2 { margin-bottom: 16px; }
+
+#contact a { color: var(--green); }
+
+/* ---------- 3. CLASS SELECTORS: reusable styles ---------- */
+
+.nav-name {
+  font-family: "Josefin Sans", "Trebuchet MS", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.intro { max-width: 500px; }
+
+.button {
+  display: inline-block;
+  margin: 0 12px 12px 0;
+  padding: 12px 26px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  background-color: var(--yellow);
+  border: 2px solid var(--yellow);
+}
+
+.button:hover {
+  background-color: var(--white);
+  border-color: var(--white);
+}
+
+.button-outline {
+  color: var(--white);
+  background-color: transparent;
+}
+
+.button-outline:hover { color: var(--ink); }
+
+/* The supply and demand graph */
+.graph {
+  flex: 0 1 460px;
+  min-width: 0;
+}
+
+.graph path { fill: none; }
+.axis { stroke: var(--mint); stroke-width: 2; }
+.guide { stroke: var(--mint); stroke-width: 1.5; stroke-dasharray: 5 6; }
+.curve { stroke-width: 6; stroke-linecap: round; }
+.demand { stroke: var(--yellow); }
+.supply { stroke: var(--coral); }
+.point { fill: var(--white); }
+
+.graph text {
+  font-family: "Josefin Sans", "Trebuchet MS", sans-serif;
+  font-size: 21px;
+  fill: var(--white);
+}
+
+.graph .me { font-size: 27px; font-weight: 600; }
+
+/* Text used in both Experience and Education */
+.place { max-width: 60ch; }
+.date { font-weight: 600; color: #a83a25; }
+
+/* Experience feature box */
+.feature {
+  padding: 36px 40px;
+  background-color: var(--mint);
+  border-left: 10px solid var(--coral);
+}
+
+.feature ul {
+  margin-top: 16px;
+  padding-left: 20px;
+}
+
+.feature li { margin-bottom: 10px; }
+
+/* Education timeline: a line with a dot placed on it for each entry */
+.timeline { border-left: 3px solid var(--green); }
+
+.timeline article {
+  position: relative; /* the dot is positioned from this box */
+  padding: 0 0 36px 36px;
+}
+
+.timeline article:last-child { padding-bottom: 0; }
+
+.timeline article::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 5px;
+  width: 19px;
+  height: 19px;
+  background-color: var(--white);
+  border: 3px solid var(--green);
+  border-radius: 50%;
+}
+
+.timeline .current::before { background-color: var(--yellow); }
+
+/* Skills */
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 40px;
+  margin-bottom: 48px;
+}
+
+.skill {
+  padding-top: 16px;
+  border-top: 3px solid var(--green);
+}
+
+.tags {
+  margin: 12px 0 32px;
+  list-style: none;
+}
+
+.tags li {
+  display: inline-block;
+  margin: 0 8px 10px 0;
+  padding: 6px 16px;
+  background-color: var(--mint);
+}
+
+/* ---------- 4. SMALLER SCREENS ---------- */
+
+@media (max-width: 850px) {
+  section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 64px 20px 0;
+  }
+
+  #top {
+    flex-direction: column;
+    gap: 32px;
+    padding: 48px 20px;
+  }
+
+  #top h1 { font-size: 60px; }
+
+  .graph { flex: none; width: 100%; max-width: 420px; }
+}
+
+@media (max-width: 600px) {
+  #navbar { justify-content: center; padding: 12px; }
+  #navbar li { margin: 0 8px; font-size: 16px; }
+  .nav-name { display: none; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .feature { padding: 24px 20px; }
+}
+
+/* Respect visitors who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
